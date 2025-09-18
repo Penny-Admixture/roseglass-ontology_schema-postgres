@@ -1,0 +1,14 @@
+# Ignore OS files and local DB files
+*.log
+*.bak
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Ignore credentials or env files
+.env
+*.secret
+
+# Ignore common editor files
+.vscode/
+.idea/
