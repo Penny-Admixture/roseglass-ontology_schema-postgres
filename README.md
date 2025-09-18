@@ -3,9 +3,6 @@ roseglass - postgres schema
 This folder contains a minimal PostgreSQL schema and helper files for the `roseglassdb` database.
 
 Files:
-- `schema_postgres.sql` - SQL to create the table `anythingllm_vectors` (and an optional CREATE DATABASE block which is commented).
-- `init-repo.ps1` - PowerShell helper to initialize a local git repo and optionally create a GitHub repo using the `gh` CLI.
-- `.gitignore` - sensible defaults for a small DB schema repo.
 
 Quick steps to initialize locally and push to a new private/nondescript GitHub repo:
 
@@ -27,6 +24,21 @@ Quick steps to initialize locally and push to a new private/nondescript GitHub r
    ```
 
 Security note: this repo should not contain DB credentials, dumps, or other secrets. Use environment variables or a secrets manager.
+
+If you plan to use pgvector or other extensions, install and enable them in your Postgres instance before creating the table.
+
+pgvector notes
+----------------
+If you plan to store and search embeddings efficiently, consider installing the `pgvector` extension and using the `vector` type. See `schema_postgres.sql` for an example. Typical steps:
+
+1. In Postgres (as a superuser):
+    CREATE EXTENSION IF NOT EXISTS vector;
+
+2. Create a table using `vector(n)` where `n` is the embedding dimension (for example, 1536).
+
+3. Create an index using ivfflat or other supported indexes for fast approximate nearest neighbor search.
+
+Security: Do not store credentials or dumps in this repo.
 
 pgvector notes:
 - To use pgvector, install the extension in your database: `CREATE EXTENSION IF NOT EXISTS vector;`.

@@ -48,4 +48,12 @@ if ($doRemote -match '^[Yy]') {
     Write-Host "Skipped remote creation. Suggested commands to run manually:`n gh repo create $repoName --private --confirm`n git push -u origin main"
 }
 
-Write-Host "Done. REMINDER: Do not push any DB credentials or dumps. Add secrets to a secrets manager or use environment variables."
+        Write-Host "gh CLI detected. Offer to create repo '$repoName' as private and push."
+        $create = Read-Host "Create GitHub repo '$repoName' and push now? (y/N)"
+        if ($create -match '^(y|Y)') {
+            RunIfAvailable git "branch -M main"
+            gh repo create $repoName --private --confirm --source=. --remote=origin --push
+            Write-Host "Created remote 'origin' and pushed main branch."
+        } else {
+            Write-Host "Skipped remote creation."
+        }
